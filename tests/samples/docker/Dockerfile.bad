@@ -1,0 +1,5 @@
+# ruleid: dockerfile-unpinned-latest-base-image
+FROM python:latest
+WORKDIR /app
+# ruleid: dockerfile-running-as-root
+ENTRYPOINT ["python", "app.py"]

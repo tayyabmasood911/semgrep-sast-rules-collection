@@ -32,7 +32,24 @@ class TestSemgrepRulesSuite(unittest.TestCase):
         ]
         for f in required:
             p = os.path.join(self.root, f)
-            self.assertTrue(os.path.exists(p), f"Required rule file '{f}' must be present")
+            self.assertTrue(os.path.exists(p), f"Required rule file '{f}' must exist")
+
+    def test_sample_fixtures_exist(self):
+        samples = [
+            "tests/samples/python/sql_injection.py",
+            "tests/samples/python/command_injection.py",
+            "tests/samples/python/deserialization.py",
+            "tests/samples/go/sql_injection.go",
+            "tests/samples/go/command_injection.go",
+            "tests/samples/go/weak_crypto.go",
+            "tests/samples/docker/Dockerfile.bad",
+            "tests/samples/docker/Dockerfile.good",
+            "tests/samples/terraform/main.tf",
+            "tests/samples/secrets/jwt_secret.py",
+        ]
+        for s in samples:
+            p = os.path.join(self.root, s)
+            self.assertTrue(os.path.exists(p), f"Sample fixture '{s}' must exist")
 
     def test_rules_validation_runner(self):
         rule_dir = os.path.join(self.root, "rules")

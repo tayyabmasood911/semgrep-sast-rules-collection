@@ -6,7 +6,7 @@
 [![Semgrep Compatible](https://img.shields.io/badge/Semgrep-v1.60%2B-blueviolet.svg)](https://semgrep.dev)
 [![OWASP Top 10](https://img.shields.io/badge/OWASP-Top%2010%3A2021-red.svg)](https://owasp.org/Top10/)
 
-A battle-tested library of custom Static Application Security Testing (SAST) rules engineered for Semgrep. Targets Terraform (HCL), Dockerfiles, Python, Go, and hardcoded CI/CD secret disclosures with zero false-positives and sub-second execution speeds.
+A library of custom Static Application Security Testing (SAST) rules written for Semgrep. Targets Terraform (HCL), Dockerfiles, Python, Go, and common CI/CD secret patterns, with good/bad test samples under `tests/samples/`.
 
 ---
 

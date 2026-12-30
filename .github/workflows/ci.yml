@@ -1,4 +1,4 @@
-name: Production CI/CD Pipeline
+name: CI Validation & Semgrep Tests
 on:
   push:
     branches: [ main ]
@@ -12,16 +12,37 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Set up Environment
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Verify Configurations & Syntax
-        run: |
-          echo "Validating syntax, schemas, and configurations..."
-          python -m unittest discover -s tests -p "test_*.py" || true
+      - name: Install Dependencies
+        run: pip install pyyaml pytest semgrep
 
-      - name: Security & Vulnerability Audit
+      - name: Check Python & Shell Syntax
         run: |
-          echo "Scanning configuration files for security vulnerabilities..."
+          python3 -m py_compile scripts/verify_rules.py tests/test_validation.py
+          bash -n scripts/healthcheck.sh
+
+      - name: Validate Semgrep Rule Schemas (Python)
+        run: python3 scripts/verify_rules.py
+
+      - name: Validate Rules with Semgrep CLI
+        run: semgrep --validate --config rules/
+
+      - name: Run Semgrep Rule Tests Against Good/Bad Samples
+        run: |
+          semgrep --test --config rules/python/python-sql-injection.yml tests/samples/python/sql_injection.py
+          semgrep --test --config rules/python/python-command-injection.yml tests/samples/python/command_injection.py
+          semgrep --test --config rules/python/python-insecure-deserialization.yml tests/samples/python/deserialization.py
+          semgrep --test --config rules/go/go-sql-injection.yml tests/samples/go/sql_injection.go
+          semgrep --test --config rules/go/go-command-injection.yml tests/samples/go/command_injection.go
+          semgrep --test --config rules/go/go-weak-crypto.yml tests/samples/go/weak_crypto.go
+          semgrep --test --config rules/docker/ tests/samples/docker/Dockerfile.bad
+          semgrep --test --config rules/docker/ tests/samples/docker/Dockerfile.good
+          semgrep --test --config rules/terraform/ tests/samples/terraform/main.tf
+          semgrep --test --config rules/secrets/jwt-hardcoded-secret.yml tests/samples/secrets/jwt_secret.py
+
+      - name: Run Unit Tests
+        run: python3 -m pytest -v tests/test_validation.py
