@@ -42,7 +42,8 @@ jobs:
           semgrep --test --config rules/docker/docker-latest-tag.yml tests/samples/docker/docker-latest-tag.Dockerfile
           semgrep --test --config rules/docker/docker-root-user.yml tests/samples/docker/docker-root-user.Dockerfile
           semgrep --test --config rules/docker/docker-sensitive-mount.yml tests/samples/docker/docker-sensitive-mount.Dockerfile
-          semgrep --test --config rules/terraform/ tests/samples/terraform/main.tf
+          semgrep --test --config rules/terraform/terraform-security-group-ingress-anywhere.yml tests/samples/terraform/terraform-security-group-ingress-anywhere.tf
+          semgrep --test --config rules/terraform/terraform-iam-wildcard-actions.yml tests/samples/terraform/terraform-iam-wildcard-actions.tf
           semgrep --test --config rules/secrets/jwt-hardcoded-secret.yml tests/samples/secrets/jwt_secret.py
 
       - name: Run Unit Tests

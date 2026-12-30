@@ -45,7 +45,8 @@ class TestSemgrepRulesSuite(unittest.TestCase):
             "tests/samples/docker/docker-latest-tag.Dockerfile",
             "tests/samples/docker/docker-root-user.Dockerfile",
             "tests/samples/docker/docker-sensitive-mount.Dockerfile",
-            "tests/samples/terraform/main.tf",
+            "tests/samples/terraform/terraform-security-group-ingress-anywhere.tf",
+            "tests/samples/terraform/terraform-iam-wildcard-actions.tf",
             "tests/samples/secrets/jwt_secret.py",
         ]
         for s in samples:
