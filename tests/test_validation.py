@@ -42,8 +42,9 @@ class TestSemgrepRulesSuite(unittest.TestCase):
             "tests/samples/go/sql_injection.go",
             "tests/samples/go/command_injection.go",
             "tests/samples/go/weak_crypto.go",
-            "tests/samples/docker/Dockerfile.bad",
-            "tests/samples/docker/Dockerfile.good",
+            "tests/samples/docker/docker-latest-tag.Dockerfile",
+            "tests/samples/docker/docker-root-user.Dockerfile",
+            "tests/samples/docker/docker-sensitive-mount.Dockerfile",
             "tests/samples/terraform/main.tf",
             "tests/samples/secrets/jwt_secret.py",
         ]
